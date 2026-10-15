@@ -17,6 +17,7 @@ function camelToSentence(key: string): string {
 export const main = defineCommand({
   args: {
     framework: {
+      alias: 'f',
       description: 'Name of the Framework',
       type: 'string',
     },

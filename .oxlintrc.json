@@ -3,14 +3,28 @@
   "categories": {
     "correctness": "error",
     "suspicious": "warn",
-    "pedantic": "warn",
+    "pedantic": "off",
     "perf": "warn",
-    "style": "warn",
+    "style": "off",
     "restriction": "off"
+  },
+  "rules": {
+    "typescript/ban-ts-comment": "off",
+    "unicorn/no-anonymous-default-export": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "no-await-in-loop": "off"
   },
   "env": {
     "node": true,
     "browser": true
   },
-  "ignorePatterns": ["dist", "node_modules", "temp", "coverage", "**/*.md", "src/**/*.js"]
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "temp",
+    "coverage",
+    "docs",
+    "**/*.md",
+    "dump-body.json"
+  ]
 }

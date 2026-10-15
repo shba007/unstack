@@ -338,5 +338,115 @@
     "author": "",
     "website": "https://hydrogen.shopify.dev",
     "initCommend": ["npm create @shopify/hydrogen@latest"]
+  },
+  "adonis": {
+    "name": "AdonisJS",
+    "repo": "adonisjs/core",
+    "pkg": "@adonisjs/core",
+    "color": "#5A45FF",
+    "publishedAt": "2015-11-20T18:00:00.000Z",
+    "author": "Harminder Virk",
+    "website": "https://adonisjs.com",
+    "initCommend": ["npm init adonisjs@latest"]
+  },
+  "django": {
+    "name": "Django",
+    "repo": "django/django",
+    "pkg": "django",
+    "color": "#092E20",
+    "publishedAt": "2005-07-21T00:00:00.000Z",
+    "author": "Django Software Foundation",
+    "website": "https://www.djangoproject.com",
+    "initCommend": ["django-admin startproject myproject"]
+  },
+  "flask": {
+    "name": "Flask",
+    "repo": "pallets/flask",
+    "pkg": "flask",
+    "color": "#000000",
+    "publishedAt": "2010-04-16T00:00:00.000Z",
+    "author": "Armin Ronacher",
+    "website": "https://flask.palletsprojects.com",
+    "initCommend": ["pip install Flask"]
+  },
+  "fastapi": {
+    "name": "FastAPI",
+    "repo": "fastapi/fastapi",
+    "pkg": "fastapi",
+    "color": "#009688",
+    "publishedAt": "2018-12-08T15:00:00.000Z",
+    "author": "Sebastián Ramírez",
+    "website": "https://fastapi.tiangolo.com",
+    "initCommend": ["pip install fastapi", "fastapi dev main.py"]
+  },
+  "python": {
+    "name": "Python",
+    "repo": "python/cpython",
+    "pkg": "python",
+    "color": "#3776AB",
+    "publishedAt": "1991-02-20T00:00:00.000Z",
+    "author": "Guido van Rossum",
+    "website": "https://www.python.org",
+    "initCommend": ["python -m venv .venv"]
+  },
+  "typescript": {
+    "name": "TypeScript",
+    "repo": "microsoft/TypeScript",
+    "pkg": "typescript",
+    "color": "#3178C6",
+    "publishedAt": "2014-04-02T16:00:00.000Z",
+    "author": "Microsoft",
+    "website": "https://www.typescriptlang.org",
+    "initCommend": ["npm install -D typescript", "npx tsc --init"]
+  },
+  "tailwindcss": {
+    "name": "Tailwind CSS",
+    "repo": "tailwindlabs/tailwindcss",
+    "pkg": "tailwindcss",
+    "color": "#06B6D4",
+    "publishedAt": "2017-11-01T21:00:00.000Z",
+    "author": "Adam Wathan",
+    "website": "https://tailwindcss.com",
+    "initCommend": ["npm install -D tailwindcss @tailwindcss/vite"]
+  },
+  "tensorflow": {
+    "name": "TensorFlow",
+    "repo": "tensorflow/tensorflow",
+    "pkg": "tensorflow",
+    "color": "#FF6F00",
+    "publishedAt": "2015-11-09T00:00:00.000Z",
+    "author": "Google",
+    "website": "https://www.tensorflow.org",
+    "initCommend": ["pip install tensorflow"]
+  },
+  "tensorflowjs": {
+    "name": "TensorFlow.js",
+    "repo": "tensorflow/tfjs",
+    "pkg": "@tensorflow/tfjs",
+    "color": "#FF6F00",
+    "publishedAt": "2018-03-30T18:00:00.000Z",
+    "author": "Google",
+    "website": "https://www.tensorflow.org/js",
+    "initCommend": ["npm install @tensorflow/tfjs"]
+  },
+  "embroider": {
+    "name": "Embroider",
+    "repo": "embroider-build/embroider",
+    "pkg": "@embroider/core",
+    "color": "#E04E39",
+    "publishedAt": "2019-03-01T00:00:00.000Z",
+    "author": "Edward Faulkner",
+    "website": "https://github.com/embroider-build/embroider",
+    "initCommend": ["npm install @embroider/core"]
+  },
+  "glimmer": {
+    "name": "Glimmer",
+    "repo": "glimmerjs/glimmer-vm",
+    "pkg": "@glimmer/component",
+    "color": "#E04E39",
+    "publishedAt": "2017-03-28T00:00:00.000Z",
+    "author": "Ember",
+    "website": "https://glimmerjs.com",
+    "initCommend": ["npm install @glimmer/component"]
   }
 }
