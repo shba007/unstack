@@ -1,5 +1,27 @@
 # unstack
 
+## v1.1.0
+
+[compare changes](https://github.com/shba007/unstack/compare/v1.0.8...v1.1.0)
+
+### 🚀 Enhancements
+
+- Add support for new frameworks with corresponding logos and details ([a4d757d](https://github.com/shba007/unstack/commit/a4d757d))
+
+### 🩹 Fixes
+
+- Resolve audit issues and update dependencies ([ac0cb68](https://github.com/shba007/unstack/commit/ac0cb68))
+
+### 🏡 Chore
+
+- Update dependencies to latest versions ([7221c51](https://github.com/shba007/unstack/commit/7221c51))
+- Apply code fixes [skip ci] ([9ac44c1](https://github.com/shba007/unstack/commit/9ac44c1))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+- Shba007 ([@shba007](https://github.com/shba007))
+
 ## v1.0.8
 
 [compare changes](https://github.com/shba007/unstack/compare/v1.0.7...v1.0.8)
