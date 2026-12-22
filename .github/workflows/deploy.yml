@@ -24,6 +24,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         registry:
           - url: https://npm.pkg.github.com
@@ -52,7 +53,7 @@ jobs:
           NPM_CONFIG_TOKEN: ${{ secrets[matrix.registry.token] }}
           REGISTRY_URL: ${{ matrix.registry.url }}
         run: |
-          bun publish --no-git-checks --access public --registry "${REGISTRY_URL}"
+          bun publish --access public --registry "${REGISTRY_URL}"
 
   build-cli:
     strategy:
