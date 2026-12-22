@@ -1,5 +1,17 @@
 # unstack
 
+## v1.1.1
+
+[compare changes](https://github.com/shba007/unstack/compare/v1.1.0...v1.1.1)
+
+### 🩹 Fixes
+
+- **ci:** Remove invalid --no-git-checks flag from bun publish ([31b53bb](https://github.com/shba007/unstack/commit/31b53bb))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.1.0
 
 [compare changes](https://github.com/shba007/unstack/compare/v1.0.8...v1.1.0)
