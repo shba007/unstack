@@ -128,11 +128,11 @@
     "vitest": "5.1.2"
   },
   "engines": {
-    "bun": "^1.2.9",
+    "bun": "^1.5.0",
     "node": "^20.15.0 || ^22.11.0",
     "pnpm": "^9.15.0 || ^10.2.0"
   },
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": [
     "@tailwindcss/oxide",
     "canvas",
