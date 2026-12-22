@@ -1,11 +1,11 @@
 {
   "singleQuote": true,
-  "semi": false,
-  "printWidth": 200,
+  "semi": true,
+  "printWidth": 100,
   "trailingComma": "es5",
   "bracketSameLine": true,
   "tabWidth": 2,
   "useTabs": false,
   "endOfLine": "lf",
-  "ignorePatterns": [".oxlintrc.json", "oxfmtrc.json", ".oxfmtignore", "src/**/*.js"]
+  "ignorePatterns": [".oxlintrc.json", ".oxfmtrc.json", ".oxfmtignore"]
 }

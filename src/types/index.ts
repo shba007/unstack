@@ -1,12 +1,31 @@
+export type PackageRegistry = 'npm' | 'pypi' | 'none';
+
 export interface Framework {
   name: string;
   repo: string;
   pkg: string;
+  registry?: PackageRegistry;
   color: string;
   publishedAt: string;
   author: string | string[];
   website: string;
-  initCommend: string[];
+  initCommand: string[];
+}
+
+export interface FrameworkDetails {
+  author: string | string[];
+  description: string;
+  github: string;
+  initCommand: string[];
+  name: string;
+  npm: string;
+  publishedAt: string;
+  stars: number;
+  version: {
+    next: string | undefined;
+    stable: string | undefined;
+  };
+  website: string;
 }
 
 export enum FrameworkName {

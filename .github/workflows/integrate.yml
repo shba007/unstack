@@ -36,11 +36,11 @@ jobs:
       - name: ⚙️ Build Artifact
         run: bun run build
 
-      # - name: ✅ Test Code
-      #   run: bun run test
+      - name: ✅ Test Code
+        run: bun run test
 
       - name: 🧹 Lint Code
-        run: bun run lint || echo "Linting failed, but continuing"
+        run: bun run lint
 
       - name: 🧼 Format Code
         run: bun run format

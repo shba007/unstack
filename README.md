@@ -108,7 +108,7 @@ When inspecting a framework, UnStack renders the following details:
 - **Stars**: Real-time GitHub stargazers count fetched via ungh.cc.
 - **Version**: Current `stable` release version with release distance, plus `next` (pre-release) version if newer.
 - **Website**: Official framework documentation and homepage.
-- **Init Commend**: Recommended CLI scaffolding command(s) (e.g. `npm create vite@latest -- --template react`).
+- **Init Command**: Recommended CLI scaffolding command(s) (e.g. `npm create vite@latest -- --template react`).
 
 ---
 
@@ -164,7 +164,7 @@ import { main, runMain } from '@shba007/unstack/cli';
 Asynchronously fetches real-time repository statistics from GitHub (`ungh.cc`) and release details from `registry.npmjs.org`.
 
 > [!NOTE]
-> `getDetails` displays an interactive `ora` loading spinner (`Loading Details` -> `Loaded Details`) in `stderr`/`stdout` while resolving network requests.
+> `getDetails` performs no terminal spinner side effects; the CLI manages the loading spinner itself.
 
 ```ts
 import { getDetails, FrameworkName } from '@shba007/unstack';
@@ -193,7 +193,7 @@ try {
     stable: string | undefined; // e.g. "19.3.1 (about 24 hours ago)"
     next: string | undefined;   // e.g. "19.4.0-canary (...) " (if newer than stable)
   };
-  initCommend: string[];    // e.g. ["npm create vite@latest -- --template react"]
+  initCommand: string[];    // e.g. ["npm create vite@latest -- --template react"]
 }
 ```
 
@@ -258,7 +258,7 @@ console.log(asciiArt);
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) `^1.2.9` (project package manager: `bun@1.4.2`)
+- [Bun](https://bun.sh/) `^1.2.9` (project package manager: `bun@1.4.3`)
 - [Node.js](https://nodejs.org/) `^20.15.0 || ^22.11.0`
 
 ### Setup

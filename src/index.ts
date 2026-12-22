@@ -4,17 +4,64 @@ import { fileURLToPath } from 'node:url';
 import { $fetch } from 'ofetch';
 import { format, formatDistance, parseISO } from 'date-fns';
 import { asciiPrint } from '@shba007/unascii';
-import ora from 'ora';
-import type { FrameworkName } from './types';
-import frameworks from './frameworks.json';
+import type { Framework, FrameworkDetails, FrameworkName, PackageRegistry } from './types';
+import frameworksData from './frameworks.json';
 
 export * from './types';
 
-export function getColor(framework: FrameworkName) {
-  return frameworks[framework].color;
+const frameworks = frameworksData as Record<string, Framework>;
+
+interface UnghRepoResponse {
+  repo?: {
+    description?: string;
+    stars?: number;
+  };
+  description?: string;
+  stars?: number;
 }
 
-export async function getImage(framework: FrameworkName) {
+interface NpmRegistryResponse {
+  description?: string;
+  time?: Record<string, string>;
+  'dist-tags'?: {
+    latest?: string;
+    next?: string;
+  };
+}
+
+interface PyPiReleaseFile {
+  upload_time_iso_8601?: string;
+}
+
+interface PyPiResponse {
+  info?: {
+    summary?: string;
+    version?: string;
+  };
+  releases?: Record<string, PyPiReleaseFile[]>;
+}
+
+function getFrameworkEntry(framework: FrameworkName): Framework {
+  if (!Object.hasOwn(frameworks, framework)) {
+    throw new Error(`Invalid framework: ${String(framework)}`);
+  }
+  return frameworks[framework];
+}
+
+function resolveRegistry(entry: Framework): PackageRegistry {
+  if (entry.registry) {
+    return entry.registry;
+  }
+  return entry.pkg.startsWith('http') ? 'none' : 'npm';
+}
+
+export function getColor(framework: FrameworkName): string {
+  return getFrameworkEntry(framework).color;
+}
+
+export async function getImage(framework: FrameworkName): Promise<string> {
+  getFrameworkEntry(framework);
+
   let target = `https://raw.githubusercontent.com/shba007/unstack/refs/heads/main/public/logos/${framework}.svg`;
 
   try {
@@ -32,58 +79,108 @@ export async function getImage(framework: FrameworkName) {
   return print.getImage();
 }
 
-function getVersion(version: string | undefined, updatedAt: any): string | undefined {
-  return version && updatedAt && updatedAt[version]
-    ? `${version} (${formatDistance(parseISO(updatedAt[version]), new Date(), {
+function getVersion(
+  version: string | undefined,
+  updatedAt: Record<string, string>
+): string | undefined {
+  if (!version) {
+    return undefined;
+  }
+  const timestamp = updatedAt[version];
+  return timestamp
+    ? `${version} (${formatDistance(parseISO(timestamp), new Date(), {
         addSuffix: true,
       })})`
     : version;
 }
 
-export async function getDetails(framework: FrameworkName) {
-  const spinner = ora('Loading Details').start(),
-    { name, repo, pkg, publishedAt, author, website, initCommend } = frameworks[framework],
-    isNpmPkg = !pkg.startsWith('http'),
-    [repoRes, releaseRes] = await Promise.all([
-      $fetch(`/repos/${repo}`, { baseURL: 'https://ungh.cc' }).catch(() => ({ repo: {} })),
-      isNpmPkg
-        ? $fetch(`/${pkg}`, { baseURL: 'https://registry.npmjs.org' }).catch(() => ({}))
-        : Promise.resolve({}),
-    ]);
+function extractPyPiTimestamps(
+  releases: Record<string, PyPiReleaseFile[]>
+): Record<string, string> {
+  const timestamps: Record<string, string> = {};
+  for (const [ver, files] of Object.entries(releases)) {
+    const ts = files[0]?.upload_time_iso_8601;
+    if (ts) {
+      timestamps[ver] = ts;
+    }
+  }
+  return timestamps;
+}
 
-  spinner.succeed('Loaded Details');
-  const details = (repoRes as any).repo ?? repoRes ?? {},
-    release = (releaseRes as any) ?? {},
-    { description: repoDescription, stars = 0 } = details,
-    { description: releaseDescription, time: updatedAt = {} } = release,
-    versions = release['dist-tags'] ?? {};
+export async function getDetails(framework: FrameworkName): Promise<FrameworkDetails> {
+  const entry = getFrameworkEntry(framework);
+  const { name, repo, pkg, publishedAt, author, website, initCommand } = entry;
+  const registry = resolveRegistry(entry);
+
+  const [repoRes, packageRes] = await Promise.all([
+    $fetch<UnghRepoResponse>(`/repos/${repo}`, { baseURL: 'https://ungh.cc' }).catch(
+      () => ({}) as UnghRepoResponse
+    ),
+    registry === 'npm'
+      ? $fetch<NpmRegistryResponse>(`/${pkg}`, { baseURL: 'https://registry.npmjs.org' }).catch(
+          () => ({}) as NpmRegistryResponse
+        )
+      : registry === 'pypi'
+        ? $fetch<PyPiResponse>(`/${pkg}/json`, { baseURL: 'https://pypi.org/pypi' }).catch(
+            () => ({}) as PyPiResponse
+          )
+        : Promise.resolve({}),
+  ]);
+
+  const repoDetails = repoRes.repo ?? repoRes;
+  const repoDescription = repoDetails.description;
+  const stars = repoDetails.stars ?? 0;
+
+  let releaseDescription: string | undefined;
+  let updatedAt: Record<string, string> = {};
+  let latestVersion: string | undefined;
+  let nextVersion: string | undefined;
+
+  if (registry === 'npm') {
+    const npmData = packageRes as NpmRegistryResponse;
+    releaseDescription = npmData.description;
+    updatedAt = npmData.time ?? {};
+    latestVersion = npmData['dist-tags']?.latest;
+    nextVersion = npmData['dist-tags']?.next;
+  } else if (registry === 'pypi') {
+    const pypiData = packageRes as PyPiResponse;
+    releaseDescription = pypiData.info?.summary;
+    latestVersion = pypiData.info?.version;
+    updatedAt = extractPyPiTimestamps(pypiData.releases ?? {});
+  }
+
+  const packageUrl =
+    registry === 'npm'
+      ? `https://www.npmjs.com/package/${pkg}`
+      : registry === 'pypi'
+        ? `https://pypi.org/project/${pkg}`
+        : pkg;
+
+  const hasNewerNext =
+    nextVersion &&
+    latestVersion &&
+    updatedAt[nextVersion] &&
+    updatedAt[latestVersion] &&
+    new Date(updatedAt[nextVersion]).getTime() > new Date(updatedAt[latestVersion]).getTime();
 
   return {
     author,
     description: repoDescription ?? releaseDescription ?? '',
     github: `https://github.com/${repo}`,
-    initCommend,
+    initCommand,
     name,
-    npm: isNpmPkg ? `https://www.npmjs.com/package/${pkg}` : pkg,
+    npm: packageUrl,
     publishedAt: `${format(parseISO(publishedAt), 'dd MMM, yyyy')} (${formatDistance(
       parseISO(publishedAt),
       new Date(),
       {
         addSuffix: true,
-      },
+      }
     )})`,
     stars,
     version: {
-      next:
-        versions.next &&
-        versions.latest &&
-        updatedAt[versions.next] &&
-        updatedAt[versions.latest] &&
-        new Date(updatedAt[versions.next]).getTime() >
-          new Date(updatedAt[versions.latest]).getTime()
-          ? getVersion(versions.next, updatedAt)
-          : undefined,
-      stable: getVersion(versions.latest, updatedAt),
+      next: hasNewerNext ? getVersion(nextVersion, updatedAt) : undefined,
+      stable: getVersion(latestVersion, updatedAt),
     },
     website,
   };

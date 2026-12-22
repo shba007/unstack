@@ -21,10 +21,7 @@
   "ignorePatterns": [
     "dist",
     "node_modules",
-    "temp",
     "coverage",
-    "docs",
-    "**/*.md",
-    "dump-body.json"
+    "**/*.md"
   ]
 }

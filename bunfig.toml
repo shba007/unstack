@@ -7,14 +7,14 @@ exact = true
 registry = "https://registry.npmjs.org/"
 # Cache binaries for faster install
 cache = true
-# Strict mode for more reliable dependency resolution
+# Strict mode disabled for flexible dependency resolution
 strict = false
-# Enables frozen lockfile by default to prevent accidental changes
+# Frozen lockfile disabled by default locally (use --frozen-lockfile in CI)
 frozen = false
 
 [run]
-# Environment setting for running scripts
-env = { NODE_ENV = "production" }
+# Environment setting for running scripts (avoid forcing production for tests/dev)
+# env = { NODE_ENV = "production" }
 
 [build]
 # Build configuration
