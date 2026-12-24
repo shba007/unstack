@@ -65,11 +65,6 @@ jobs:
             args: '--target=bun-darwin-arm64'
             ext: ''
 
-          - platform: 'macos-latest' # for Intel based macs.
-            name: macos-x64
-            args: '--target=bun-darwin-x64'
-            ext: ''
-
           - platform: 'ubuntu-latest'
             name: linux-x64
             args: ''
