@@ -1,5 +1,17 @@
 # unstack
 
+## v1.1.3
+
+[compare changes](https://github.com/shba007/unstack/compare/v1.1.2...v1.1.3)
+
+### 🤖 CI
+
+- Remove macos-x64 build target from deploy workflow ([4848c60](https://github.com/shba007/unstack/commit/4848c60))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.1.2
 
 [compare changes](https://github.com/shba007/unstack/compare/v1.1.1...v1.1.2)
