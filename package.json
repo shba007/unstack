@@ -1,6 +1,6 @@
 {
   "name": "@shba007/unstack",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Print your favorite framework info into cli",
   "keywords": [
     "adonisjs",

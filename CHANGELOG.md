@@ -1,5 +1,17 @@
 # unstack
 
+## v1.1.2
+
+[compare changes](https://github.com/shba007/unstack/compare/v1.1.1...v1.1.2)
+
+### 🩹 Fixes
+
+- **ci:** Use valid bun darwin compile targets ([7d49efa](https://github.com/shba007/unstack/commit/7d49efa))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.1.1
 
 [compare changes](https://github.com/shba007/unstack/compare/v1.1.0...v1.1.1)
